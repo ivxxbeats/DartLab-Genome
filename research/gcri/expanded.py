@@ -96,4 +96,7 @@ if __name__=="__main__":
     r=campaign(a.seed)
     with open(a.output,"w",encoding="utf-8") as f:json.dump(r,f,indent=2,allow_nan=False)
     print("Checks:",len(r["records"]),"passed:",sum(x["passed"] for x in r["records"]))
+    for index, row in enumerate(r["records"]):
+        if not row["passed"]:
+            print("FAILED CASE", index, json.dumps(row, sort_keys=True, allow_nan=False), flush=True)
     raise SystemExit(0 if r["passed"] else 1)
