@@ -1,0 +1,31 @@
+name: GCRI persistent registry acceptance
+on:
+  pull_request:
+    paths:
+      - 'research/gcri/**'
+      - '.github/workflows/gcri-registry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/gcri -p test_registry.py -v
+      - run: python research/gcri/expanded.py --output expanded.json
+      - run: python research/gcri/registry.py --db registry.sqlite --receipt expanded.json --report report.json
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registry-acceptance
+          path: |
+            registry.sqlite
+            report.json
+            expanded.json
+          retention-days: 14
