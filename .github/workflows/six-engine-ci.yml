@@ -1,0 +1,34 @@
+name: Six engine preview
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public revision
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          git init .
+          git remote add origin "https://github.com/$REPOSITORY.git"
+          git fetch --depth=1 origin "$REVISION"
+          git checkout --detach FETCH_HEAD
+      - name: Validate standalone engines
+        working-directory: engines/six-engine-preview
+        run: |
+          python --version
+          python -m unittest discover -s . -p "test_*.py" -v
+          python examples.py
+          python benchmark.py
+          python audit_replay.py
+          python -c 'import audit_replay; r=audit_replay.run(); assert r["pass_replay"] and all(x["sha256"] == "1f05c1c4d2887ec1555ac145cc3c2137c995ca9c3e36e2c715739429b0328950" for x in r["runs"])'

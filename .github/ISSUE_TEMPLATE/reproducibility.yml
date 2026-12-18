@@ -1,0 +1,48 @@
+name: Scientific reproducibility challenge
+description: Submit a minimal, independently checkable scientific challenge
+title: "Reproducibility challenge: "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Scientific question and assumptions
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Engine, revision and environment
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction steps, inputs and seeds
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and observed results
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Independent reference and acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: Evidence provenance and redistribution rights
+      description: Do not include secrets, private data or protected benchmark answers.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Submission checks
+      options:
+        - label: I distinguish observed failures from proposed tests.
+          required: true
+        - label: I have permission to share the submitted material.
+          required: true
