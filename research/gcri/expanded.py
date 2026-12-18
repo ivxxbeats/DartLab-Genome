@@ -77,6 +77,21 @@ def campaign(seed):
     for service in (1e-9,1,1e9):
         for ratio in (0,.5,.99,1-2**-40,1,1.01):
             arrival=service*ratio
+            if arrival > 1e9:
+                def reject_outside_domain(d):
+                    try:
+                        c["queue_mm1"][0](d)
+                    except ValueError as exc:
+                        return {"rejected": True, "reason": str(exc)}
+                    return {"rejected": False}
+                row=dict(engine="queue_mm1", inputs=[dict(arrival_rate=arrival,service_rate=service)], reference="Documented arrival_rate maximum 1e9; out-of-domain input must be rejected.")
+                try:
+                    out=reject_outside_domain(row["inputs"][0])
+                    row.update(output=out,passed=out["rejected"] and out.get("reason")=="Invalid arrival_rate")
+                except Exception as exc:
+                    row.update(passed=False,error=repr(exc))
+                records.append(row)
+                continue
             a,s=F(arrival),F(service)
             check("queue_mm1",(dict(arrival_rate=arrival,service_rate=service),),lambda r:(r["stable"] and close(r["mean_system_time"],1/(s-a)) and close(r["mean_wait_queue"],a/(s*(s-a)))) if a<s else (not r["stable"] and r["mean_system_time"] is None and r["mean_wait_queue"] is None),"Exact rational formula on represented binary inputs.")
     _,args=c["causal"]
