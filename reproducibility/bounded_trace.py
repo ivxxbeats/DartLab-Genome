@@ -1,55 +1,36 @@
-"""Issue #4 synthetic event-log contract checker; NOT the private runtime."""
+"""Strict synthetic fixture checker; not evidence of private runtime execution."""
 from typing import Any
 
 
-def check_trace(trace: dict[str, Any]) -> None:
-    """Raise AssertionError if a recorded one-credit nested-call trace violates the contract.
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
 
-    This checks claimed events only; it cannot independently attest to execution,
-    durability, process-tree resource enforcement or missing side effects.
-    """
-    assert type(trace) is dict
-    balance = trace.get("initial_credits")
-    assert type(balance) is int and balance >= 0
+
+def check_trace(trace: dict[str, Any]) -> None:
+    require(type(trace) is dict, "trace must be a dictionary")
+    require(trace.get("fixture") == "one-credit-two-nested-registered-ops", "wrong fixture")
+    require(type(trace.get("initial_credits")) is int and trace["initial_credits"] == 1, "exactly one credit required")
     events = trace.get("events")
-    assert type(events) is list and events
-    authorized = set()
-    denied = set()
-    cancelled = False
-    for index, event in enumerate(events):
-        assert type(event) is dict, f"invalid event {index}"
-        kind = event.get("type")
-        assert kind in ("authorize_execute", "deny_before_execution", "restart", "cancel"), kind
-        assert type(event.get("balance_before")) is int
-        assert type(event.get("balance_after")) is int
-        assert event["balance_before"] == balance, f"balance discontinuity at {index}"
-        assert event["balance_after"] >= 0, f"negative credit at {index}"
-        if kind == "authorize_execute":
+    kinds = ["authorize_execute", "deny_before_execution", "restart", "deny_before_execution", "cancel"]
+    require(type(events) is list and len(events) == len(kinds), "incomplete fixture")
+    balance = 1
+    operations = set()
+    for event, kind in zip(events, kinds):
+        require(type(event) is dict and event.get("type") == kind, "unexpected event")
+        require(type(event.get("balance_before")) is int and event["balance_before"] == balance, "balance discontinuity")
+        expected = balance - 1 if kind == "authorize_execute" else balance
+        require(type(event.get("balance_after")) is int and event["balance_after"] == expected and expected >= 0, "incorrect debit")
+        if kind in ("authorize_execute", "deny_before_execution"):
             op = event.get("operation")
-            assert type(op) is str and op and op not in authorized, "invalid/duplicate operation"
-            assert not cancelled, "operation after cancellation"
-            assert balance >= 1, "unauthorized operation executed"
-            assert event["balance_after"] == balance - 1, "missing debit"
-            assert event.get("execution_count") == 1, "execution count must be exactly one"
-            authorized.add(op)
-        elif kind == "deny_before_execution":
-            op = event.get("operation")
-            assert type(op) is str and op and op not in authorized
-            assert op not in denied, "duplicate denied operation"
-            assert balance == 0 or cancelled, "denial unexplained by budget/cancel"
-            assert event["balance_after"] == balance, "denial changed credit balance"
-            assert event.get("execution_count") == 0, "denied operation executed"
-            denied.add(op)
-        elif kind == "restart":
-            assert event["balance_after"] == balance, "restart reset credits"
-            assert event.get("ledger_restored") is True, "restart lacks persisted-ledger evidence flag"
-        else:
-            assert event["balance_after"] == balance, "cancel changed credits"
-            cancelled = True
-        balance = event["balance_after"]
-    assert trace.get("final_credits") == balance
-    assert authorized and denied, "must contain authorized and denied calls"
-    assert trace.get("fixture") == "one-credit-two-nested-registered-ops"
+            require(type(op) is str and bool(op) and op not in operations, "invalid operation identity")
+            operations.add(op)
+            count = 1 if kind == "authorize_execute" else 0
+            require(type(event.get("execution_count")) is int and event["execution_count"] == count, "incorrect execution count")
+        if kind == "restart":
+            require(event.get("ledger_restored") is True, "missing restoration flag")
+        balance = expected
+    require(type(trace.get("final_credits")) is int and trace["final_credits"] == balance, "incorrect final balance")
 
 
 def canonical_example() -> dict[str, Any]:

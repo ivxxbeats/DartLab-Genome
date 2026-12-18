@@ -55,5 +55,38 @@ class BoundedTraceContract(unittest.TestCase):
             check_trace(t)
 
 
+    def test_incomplete_fixture(self):
+        for index in range(5):
+            t = canonical_example()
+            del t["events"][index]
+            with self.subTest(index=index), self.assertRaises(AssertionError):
+                check_trace(t)
+
+    def test_wrong_initial_budget(self):
+        for value in (0, 2, True, 1.0):
+            t = canonical_example()
+            t["initial_credits"] = value
+            with self.subTest(value=value), self.assertRaises(AssertionError):
+                check_trace(t)
+
+    def test_boolean_execution_count(self):
+        t = canonical_example()
+        t["events"][0]["execution_count"] = True
+        with self.assertRaises(AssertionError):
+            check_trace(t)
+
+    def test_duplicate_operation(self):
+        t = canonical_example()
+        t["events"][3]["operation"] = t["events"][1]["operation"]
+        with self.assertRaises(AssertionError):
+            check_trace(t)
+
+    def test_reordered_events(self):
+        t = canonical_example()
+        t["events"][1], t["events"][2] = t["events"][2], t["events"][1]
+        with self.assertRaises(AssertionError):
+            check_trace(t)
+
+
 if __name__ == "__main__":
     unittest.main()
