@@ -8,6 +8,9 @@ Genome is a local-first research platform under development, combining specializ
 
 The internal XIV-E checkpoint reports 156 registered engine identities and 16 dedicated research laboratories (including forecasting). These are internal development results, not an independent accreditation or a public software release.
 
+- [Mathematical verification pipeline](preview/VERIFICATION.md)
+- [Bounded autonomous experimentation](preview/BOUNDED-AUTONOMY.md)
+- [Open reproducibility challenges](https://github.com/ivxxbeats/DartLab-Genome/issues)
 - [Architecture](preview/ARCHITECTURE.md)
 - [Laboratories and engine capabilities](preview/LABORATORIES.md)
 - [Scientific integrity and objective safeguards](preview/SCIENTIFIC-INTEGRITY.md)
