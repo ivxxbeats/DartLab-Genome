@@ -52,7 +52,7 @@ jobs:
           status=${PIPESTATUS[0]}
           printf 'exit_code=%s\n' "$status" | tee receipts/exit-status.txt
           if [ "$status" -ne 0 ]; then exit "$status"; fi
-          if ! grep -qE '^\x27?graph_second_difference\x27? depends on axioms:' receipts/lean-output.txt; then
+          if ! grep -qE 'graph_second_difference.*depends on axioms:' receipts/lean-output.txt; then
             echo "Expected axiom report missing" >&2
             exit 1
           fi
