@@ -21,13 +21,20 @@ jobs:
     steps:
       - name: Checkout public revision
         uses: actions/checkout@v4
-      - name: Install pinned Lean and fetch Mathlib cache
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: formal
-          build: "false"
-          test: "false"
-          use-mathlib-cache: "true"
+      - name: Install pinned Lean 4 with elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mathlib revision and download compiled cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
       - name: Record source, toolchain, dependency and actual kernel result
         shell: bash
         working-directory: formal
@@ -45,7 +52,7 @@ jobs:
           status=${PIPESTATUS[0]}
           printf 'exit_code=%s\n' "$status" | tee receipts/exit-status.txt
           if [ "$status" -ne 0 ]; then exit "$status"; fi
-          if ! grep -q 'graph_second_difference.*axioms\|axioms.*graph_second_difference' receipts/lean-output.txt; then
+          if ! grep -qE '^\x27?graph_second_difference\x27? depends on axioms:' receipts/lean-output.txt; then
             echo "Expected axiom report missing" >&2
             exit 1
           fi
