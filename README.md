@@ -12,6 +12,7 @@ The internal XIV-E checkpoint reports 156 registered engine identities and 16 de
 - [Laboratories and engine capabilities](preview/LABORATORIES.md)
 - [Scientific integrity and objective safeguards](preview/SCIENTIFIC-INTEGRITY.md)
 - [Development roadmap](preview/ROADMAP.md)
+- [Scientific benchmarks](benchmarks/README.md)
 - [Research progress](preview/DEVELOPMENT-XIV.md)
 - [Beta participation and contributions](preview/CONTRIBUTING.md)
 - [Known limitations](preview/LIMITATIONS.md)
