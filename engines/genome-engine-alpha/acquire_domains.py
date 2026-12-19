@@ -1,12 +1,34 @@
 """Bounded real-source campaign. Raw bytes stay local; report is safe to export."""
-import hashlib,json,sqlite3,urllib.request,datetime,sys,gzip,io,re
+import hashlib,json,sqlite3,urllib.request,urllib.error,datetime,sys,gzip,io,re,os,time
 from acquisition_pipeline import stage,NoRedirect,inventory
 from acquire_world_bank import run as world_bank
 def fetch(url,cap=8*1024**2):
-    with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(url,headers={"User-Agent":"GenomeAlpha/0.2"}),timeout=20) as r:
-        b=r.read(cap+1)
-    if len(b)>cap:raise ValueError("download cap")
-    return b
+    headers={"User-Agent":"GenomeAlpha/0.2"}
+    if url.startswith("https://api.github.com/") and os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"]="Bearer "+os.environ["GITHUB_TOKEN"]
+    for attempt in range(3):
+        try:
+            with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(url,headers=headers),timeout=20) as r:
+                b=r.read(cap+1)
+            if len(b)>cap:raise ValueError("download cap")
+            return b
+        except urllib.error.HTTPError as e:
+            retryable=e.code in (429,500,502,503,504) or (e.code==403 and (e.headers.get("X-RateLimit-Remaining")=="0" or e.headers.get("Retry-After")))
+            if not retryable or attempt==2:raise
+            delay=e.headers.get("Retry-After")
+            if delay and delay.isdigit():
+                if int(delay)>30:raise
+                time.sleep(max(1,int(delay)))
+            elif e.headers.get("X-RateLimit-Remaining")=="0":
+                reset=e.headers.get("X-RateLimit-Reset","")
+                if not reset.isdigit():raise
+                wait=max(1,int(reset)-int(time.time())+1)
+                if wait>30:raise
+                time.sleep(wait)
+            else:time.sleep(2**attempt)
+        except urllib.error.URLError:
+            if attempt==2:raise
+            time.sleep(2**attempt)
 def campaign(path):
     wb=world_bank(path)
     db=sqlite3.connect(path);results=[]
@@ -46,4 +68,4 @@ if __name__=="__main__":
     report=campaign(sys.argv[1])
     with open("alpha-domain-acquisition.json","w") as f:json.dump(report,f,indent=2)
     assert report["integrity"]=="ok"
-    assert all(any(r["source"]==s and r["status"]=="quarantined" for r in report["domain_results"]) for s in ("snap","mathlib","open_spiel"))
+    assert all(any(r["source"]==s and r["status"]=="quarantined" for r in report["domain_results"]) for s in (("snap",) if "--network-only-gate" in sys.argv[2:] else ("snap","mathlib","open_spiel")))
