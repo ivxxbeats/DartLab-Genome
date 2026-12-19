@@ -10,12 +10,14 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"six-engine-preview"))
 from queue_mm1 import queue
 REQUIRED=("poisson_arrivals","exponential_service","single_server","stationarity")
-def execute_queue(parameters,assumptions,registry):
+def execute_queue(parameters,assumptions,registry,observation_id=None):
+    if observation_id is not None and (type(observation_id) is not str or not 1<=len(observation_id)<=128):
+        raise ValueError("invalid observation identifier")
     if set(assumptions)!=set(REQUIRED):
         raise ValueError("complete assumption declarations required")
     gate=screen(assumptions)
     sources={str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in (Path(__file__).resolve(),ROOT/"six-engine-preview"/"queue_mm1.py",Path(__file__).with_name("scientific_knowledge.py"))}
-    inputs=dict(parameters=parameters,assumptions=assumptions,sources=sources)
+    inputs=dict(parameters=parameters,assumptions=assumptions,sources=sources,observation_id=observation_id)
     checks={}
     if gate["status"]=="ABSTAIN":
         output=dict(status="ABSTAIN",reason="assumptions",failed=gate["failed"])
