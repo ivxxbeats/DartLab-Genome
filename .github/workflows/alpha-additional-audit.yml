@@ -1,0 +1,30 @@
+name: Alpha additional historical audit
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0 mpmath==1.3.0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p historical
+          gh api repos/${{ github.repository }}/actions/artifacts/17284156234/zip > historical/uncertainty.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/17283502930/zip > historical/knowledge.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/17284736818/zip > historical/math.zip
+      - run: python engines/genome-engine-alpha/audit_additional_archives.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-final-archive-audit
+          path: alpha-final-archive-audit.json
