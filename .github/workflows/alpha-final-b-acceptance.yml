@@ -1,0 +1,30 @@
+name: Alpha final B evidence acceptance
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve pinned evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p evidence
+          for id in 17292294444 17292514272 17292623194 17293330207 17292648191 17292358489 17292886888 17292039126 17291759519 17292269720; do
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" > "evidence/github-actions-artifact-$id.zip"
+          done
+      - run: python engines/genome-engine-alpha/final_b_acceptance.py evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-final-b-acceptance
+          path: alpha-final-b-acceptance.json
+          if-no-files-found: error
