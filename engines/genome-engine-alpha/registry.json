@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "release_status": "candidate_inventory_only",
+  "frozen_bounty_tag": "v0.1.0-preview",
+  "groups": {
+    "bounty_capability_analogues": [
+      "ai-regret-matching",
+      "network-push-sum",
+      "shared-stratified-effect",
+      "queue-mm1",
+      "graph-connectivity",
+      "math-ramsey-triangle"
+    ],
+    "mathematics": [
+      "rational-linear-algebra",
+      "math-exact-determinant",
+      "math-bezout",
+      "math-linear-congruence",
+      "math-integer-polynomial-roots",
+      "math-polynomial-derivative",
+      "math-polynomial-gcd",
+      "math-horn-proof-search",
+      "math-dpll",
+      "exact-assignment",
+      "math-recurrence",
+      "math-newton-interpolation",
+      "math-random-graph-identities",
+      "pure-nash",
+      "game-shapley-core"
+    ],
+    "networks": [
+      "network-degree-distribution",
+      "network-cut-structure",
+      "network-recovery",
+      "network-quorum",
+      "network-transport"
+    ],
+    "game_theory": [
+      "game-replicator",
+      "game-auction",
+      "game-tournament",
+      "game-support"
+    ]
+  },
+  "implementation_import_status": "pending_dependency_and_license_review",
+  "benchmark_execution_target": 100000
+}
