@@ -1,0 +1,18 @@
+name: Alpha adversarial scientific validation
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=engines/math-research-preview:engines/six-engine-preview python3 engines/genome-engine-alpha/benchmark_adversarial_b.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-adversarial-b
+          path: alpha-adversarial-b.json
