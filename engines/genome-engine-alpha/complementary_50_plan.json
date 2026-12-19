@@ -1,0 +1,45 @@
+{
+  "target": 50,
+  "existing_inventory": 30,
+  "benchmark_target": 200000,
+  "groups": {
+    "mathematics": [
+      "symbolic-algebra",
+      "automated-theorem-proving",
+      "counterexample-discovery",
+      "lemma-discovery",
+      "linear-convex-optimization",
+      "constraint-smt"
+    ],
+    "game_theory": [
+      "cfr-plus",
+      "best-response-exploitability",
+      "repeated-games",
+      "mechanism-design",
+      "correlated-equilibrium",
+      "bayesian-games",
+      "stochastic-games"
+    ],
+    "ai_behaviour": [
+      "markov-decision-process",
+      "reinforcement-learning",
+      "multi-agent-reinforcement-learning",
+      "reward-misspecification",
+      "adversarial-policy-evaluation",
+      "adaptive-oversight",
+      "policy-generalization"
+    ]
+  },
+  "status": "planned; four partial candidate pilots, not registry promotion",
+  "benchmark_allocation": {
+    "correctness": 50000,
+    "cross_engine": 40000,
+    "adversarial": 30000,
+    "performance": 25000,
+    "independent_reference": 25000,
+    "knowledge_utility": 15000,
+    "reproducibility": 15000
+  },
+  "private_import": "blocked pending archive reconciliation",
+  "release_allowed": false
+}
