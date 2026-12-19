@@ -1,0 +1,21 @@
+name: Anchored benchmark evidence
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  anchored:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python engines/math-research-preview/register_anchored_benchmarks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anchored-benchmark-evidence
+          path: anchored-benchmark-evidence/
