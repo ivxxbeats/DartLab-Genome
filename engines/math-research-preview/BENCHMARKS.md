@@ -53,3 +53,12 @@ verified; 21 constant games excluded from convergence rates. 32 misses at 1000.
 Reported consensus runtime 5.49 s; process peak memory 100.4 MiB (not isolated).
 Centralized known-mean stopping; no universal convergence claim.
 No maturity promotion or bounty closure. Contributor attribution remains provisional.
+
+## Round 10 evidence audit
+
+CI run 50418783517 completed successfully and uploaded artifact 17279449989.
+Reported local audit: 1200 causal reference comparisons matched; 18000 archived
+interval flags recounted; nine coverage cells passed. These are scoped synthetic
+results, not external reproduction. Round 11 adds a separate arithmetic auditor
+for fresh registry artifacts; its CI results are pending. Negative-control status
+checks are not independent reruns. Release remains disabled.
