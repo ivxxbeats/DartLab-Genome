@@ -1,0 +1,3 @@
+# B3 final gate
+Pending CI: full observed graph comparison within registered budgets; 120 independently generated zero-sum games checked against SciPy HiGHS and exact policy certificates.
+Blocked: private archive unavailable for reconciliation; source-specific redistribution review and operator approval; Mathlib kernel-checked extraction; knowledge-assisted reasoning utility. Existing context-only experiment does not measure improvement. No production promotion. Original bounty tag unchanged. Do not count source files as verified theorems or games. Do not count repeated acquisitions as distinct datasets. No numerical acceptance claim before artifact inspection.
