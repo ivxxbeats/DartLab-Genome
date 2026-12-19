@@ -1,0 +1,27 @@
+name: Alpha archived evidence recomputation
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve pinned historical artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p historical
+          gh api repos/${{ github.repository }}/actions/artifacts/17284720763/zip > historical/comparative.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/17284271272/zip > historical/expanded.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/17283978136/zip > historical/causal.zip
+      - run: python3 engines/genome-engine-alpha/recompute_historical.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-historical-replay
+          path: alpha-historical-replay.json
