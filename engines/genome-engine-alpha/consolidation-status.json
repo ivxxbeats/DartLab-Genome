@@ -1,0 +1,14 @@
+{
+  "status": "blocked_pending_acceptance",
+  "no_new_engines": true,
+  "checks": {
+    "historical_interpolation": "replay_added_pending_ci",
+    "registry": "pending",
+    "aggregate_containment": "pending",
+    "all_engine_optimization": "pending",
+    "knowledge_review": "pending",
+    "bounty_reproduction": "pending",
+    "raw_evidence": "pending_independent_recomputation",
+    "mandatory_ci": "manual_review_user_choice"
+  }
+}
