@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install networkx==3.4.2
-      - run: python engines/genome-engine-alpha/acquire_domains.py alpha-corpus.sqlite
+      - run: python engines/genome-engine-alpha/acquire_domains.py alpha-corpus.sqlite --network-only-gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: python engines/genome-engine-alpha/audit_observed_networks.py alpha-corpus.sqlite
       - uses: actions/upload-artifact@v4
         if: always()
