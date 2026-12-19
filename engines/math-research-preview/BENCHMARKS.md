@@ -16,7 +16,7 @@ included in this commit. Generator and complete inputs are not archived here.
 Causal: 1200/1200 recovered known synthetic effect. These are reported historical
 results, not independently reproduced by CI or evidence of general validity.
 
-New experimental solvers require fresh benchmarking. Consensus uses a centralized
+The historical results below are superseded for the new solver cohort by Round 7. Consensus uses a centralized
 known-mean stopping diagnostic, compensated incoming sums and a bounded adaptive
 iteration budget. Disconnected networks may exhaust the budget. Exact game
 certificates normalize returned rational policies before computing bounds.
@@ -26,3 +26,30 @@ georgeonweb3 (reported causal benchmark); individual submission mapping and
 licenses pending verification. See bounty collections
 https://poidh.xyz/base/bounty/1617 and https://poidh.xyz/base/bounty/1618.
 No submitted source code copied. No bounty resolution or maturity award implied.
+
+## Round 7 — post-merge local benchmark (reported)
+
+Source: certified_solvers.py, Git blob 6cc9351ce546dbcfc6886d62bd14e2a528f12c32.
+Reported seed 172026; fresh cohort, not replay of historical inputs.
+Raw package not yet archived in this repository; these figures are transcribed
+from the local benchmark report and have not been independently rerun in CI.
+
+| RM+ iterations | Accepted / 979 nonconstant games | Mean normalized gap | Solver seconds |
+|---|---:|---:|---:|
+| 100 | 649 | 0.15770% | 0.677 |
+| 300 | 796 | 0.05211% | 1.617 |
+| 1000 | 947 | 0.01588% | 5.064 |
+
+Acceptance: exact normalized gap <=0.001. All 3000 certificates reportedly
+verified; 21 constant games excluded from convergence rates. 32 misses at 1000.
+
+| Consensus topology | Converged / tested | Median steps |
+|---|---:|---:|
+| Directed ring | 250/250 | 66 |
+| Random strongly connected | 250/250 | 21 |
+| Bottleneck | 250/250 | 41.5 |
+| Disconnected controls | 0/250 | 1000 |
+
+Reported consensus runtime 5.49 s; process peak memory 100.4 MiB (not isolated).
+Centralized known-mean stopping; no universal convergence claim.
+No maturity promotion or bounty closure. Contributor attribution remains provisional.
