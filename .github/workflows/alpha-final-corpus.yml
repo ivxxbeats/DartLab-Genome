@@ -1,0 +1,15 @@
+name: Alpha final corpus importer
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python engines/genome-engine-alpha/test_final_corpus_ingest.py
