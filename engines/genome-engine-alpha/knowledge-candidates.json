@@ -1,0 +1,45 @@
+{
+  "status": "quarantined",
+  "records": [
+    {
+      "id": "determinant",
+      "statement": "Leibniz permutation formula",
+      "assumptions": "Square matrix over rationals",
+      "verification": "permutation enumeration",
+      "provenance": "standard mathematical identity; authored candidate, external citation pending",
+      "status": "pending_review"
+    },
+    {
+      "id": "solve",
+      "statement": "Unique solution for nonsingular square matrix",
+      "assumptions": "Exact rational coefficients; nonzero determinant",
+      "verification": "constructed solutions and determinant reference",
+      "provenance": "standard mathematical identity; authored candidate, external citation pending",
+      "status": "pending_review"
+    },
+    {
+      "id": "bezout",
+      "statement": "Integer gcd is a linear combination",
+      "assumptions": "Integer inputs; nonnegative gcd",
+      "verification": "integer gcd and identity",
+      "provenance": "standard mathematical identity; authored candidate, external citation pending",
+      "status": "pending_review"
+    },
+    {
+      "id": "derivative",
+      "statement": "Formal polynomial power rule",
+      "assumptions": "Rational coefficients in ascending order",
+      "verification": "coefficient comparison",
+      "provenance": "standard mathematical identity; authored candidate, external citation pending",
+      "status": "pending_review"
+    },
+    {
+      "id": "polynomial_gcd",
+      "statement": "Monic gcd via Euclidean division",
+      "assumptions": "Rational polynomial ring; zero pair returns empty",
+      "verification": "constructed common factor with coprime cofactors",
+      "provenance": "standard mathematical identity; authored candidate, external citation pending",
+      "status": "pending_review"
+    }
+  ]
+}
