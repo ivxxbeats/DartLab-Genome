@@ -26,6 +26,7 @@ MAP={
 "math-random-graph-identities":("final_mathematics","graph_identities"),
 "pure-nash":("final_mathematics","pure_nash"),
 "game-shapley-core":("final_mathematics","shapley_core")}
+MAP.update({"best-response-exploitability":["complementary_candidates","best_response"],"correlated-equilibrium":["complementary_candidates","correlated_check"],"markov-decision-process":["complementary_candidates","mdp_value"],"reward-misspecification":["complementary_candidates","reward_divergence"]})
 def execute(name,args):
     if name not in MAP or type(args) is not list:raise ValueError("unregistered request")
     raw=json.dumps(args,allow_nan=False)
