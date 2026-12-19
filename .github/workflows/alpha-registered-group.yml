@@ -1,0 +1,18 @@
+name: Alpha registered shared runtime
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registered:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo python3 engines/genome-engine-alpha/test_shared_registered_runner.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-registered-group
+          path: alpha-registered-group.json
