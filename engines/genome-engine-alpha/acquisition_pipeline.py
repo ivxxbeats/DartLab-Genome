@@ -7,6 +7,7 @@ SOURCES={
 "openml":("www.openml.org","openml.org"),
 "snap":("snap.stanford.edu",),
 "mathlib":("raw.githubusercontent.com",),
+"open_spiel":("raw.githubusercontent.com",),
 "oeis":("oeis.org",),
 "network_repository":("networkrepository.com",),
 "suitesparse":("sparse.tamu.edu",),
@@ -19,6 +20,7 @@ def validate(m):
     u=urllib.parse.urlsplit(m["url"])
     if u.scheme!="https" or u.hostname not in SOURCES.get(m["source"],()) or u.username or u.password or u.port not in (None,443):raise ValueError("source URL")
     if m["source"]=="mathlib" and not u.path.startswith("/leanprover-community/mathlib4/"):raise ValueError("repository scope")
+    if m["source"]=="open_spiel" and not u.path.startswith("/google-deepmind/open_spiel/"):raise ValueError("repository scope")
     if m["classification"] not in ("observational","formal","constructed_benchmark","experimental"):raise ValueError("classification")
     if not all(isinstance(m[k],str) and m[k].strip() for k in ("license","license_url","attribution","version")):raise ValueError("metadata")
     if len(m["sha256"])!=64 or any(c not in "0123456789abcdef" for c in m["sha256"]):raise ValueError("expected digest")
