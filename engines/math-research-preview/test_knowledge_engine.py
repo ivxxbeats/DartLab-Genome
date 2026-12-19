@@ -20,3 +20,16 @@ class EngineKnowledgeTests(unittest.TestCase):
             db.close();db=PersistentRegistry(path)
             self.assertEqual(db.status(a["evidence_id"]),"quarantined")
             self.assertFalse(a["release_allowed"]);db.close()
+
+    def test_repeated_observations(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=PersistentRegistry(Path(d)/"db")
+            try:
+                flags=dict.fromkeys(REQUIRED,True)
+                params=dict(arrival_rate=2,service_rate=4)
+                a=execute_queue(params,flags,db,observation_id="trial:1")
+                b=execute_queue(params,flags,db,observation_id="trial:2")
+                self.assertNotEqual(a["evidence_id"],b["evidence_id"])
+                with self.assertRaises(ValueError):
+                    execute_queue(params,flags,db,observation_id="trial:1")
+            finally:db.close()
