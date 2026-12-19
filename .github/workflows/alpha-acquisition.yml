@@ -1,0 +1,12 @@
+name: Alpha acquisition staging
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 engines/genome-engine-alpha/test_acquisition_pipeline.py
