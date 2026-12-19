@@ -1,0 +1,18 @@
+name: Alpha batch optimization comparison
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 engines/genome-engine-alpha/benchmark_batch_candidate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-batch-comparison
+          path: alpha-batch-comparison.json
