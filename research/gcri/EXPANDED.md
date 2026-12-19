@@ -1,3 +1,0 @@
-# GCRI 2.1 acceptance campaign
-
-Preserves 51 baseline cases and adds 1087 reference cases (1138 total): 24 rational minimax, 12 rational consensus, 4 full Ramsey enumeration, 1024 exhaustive graph/removal pairs, 18 rational queue boundaries, 5 causal controls. Fixed default seed; seven allowed seeds for manual local exploration. Reference implementations are separate algorithms written for this campaign, not external independent review. The game gap threshold is a pilot absolute tolerance, not a universal accuracy guarantee. Queue checks are analytical, not discrete-event validation. Results remain quarantined. CI runs Windows and Linux; no recurring expanded schedule until results reviewed. No empirical acquisition or persistent publication in this build.

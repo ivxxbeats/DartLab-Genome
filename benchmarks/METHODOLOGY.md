@@ -9,7 +9,3 @@ Formal proofs establish statements under declared assumptions. Numerical search 
 Performance comparisons require matched workloads, hardware, accuracy constraints, repeated measurements and process-tree memory accounting. Do not aggregate heterogeneous scientific tasks into an unsupported overall intelligence score.
 
 Internal V1/V4 counts are scoped development classifications; complete classification criteria and independent review are pending public documentation. No external leaderboard position is claimed.
-
-## Public preview evaluation
-
-Freeze exact commit and workload before execution. Report small/medium/maximum cases, repeated median and dispersion, individual process memory versus traced Python allocations, startup separately, and every rejection or failure. Use exact arithmetic or independent implementations where applicable; compare accuracy before speed. Optional external libraries require version and license review. Never conflate a synthetic trace checker with runtime enforcement. For agent comparisons use the [agent protocol](AGENT-EVALUATION.md).

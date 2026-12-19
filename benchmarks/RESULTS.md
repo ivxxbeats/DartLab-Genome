@@ -1,23 +1,5 @@
 # Reported benchmark results
 
-## Public v0.1.0-preview — historical executable evidence
-
-Source: [Windows resource receipt](../engines/six-engine-preview/WINDOWS-RESOURCE-AUDIT.json), Python 3.12.10, Windows 11 build 26300. 54 normal sequential workloads, six oversized-input checks, six concurrent workloads and 18 replay configurations. Original public regression suite: 30 tests. Hosted Windows/Linux checks passed on the previously reviewed PR #10 revision; this is not a fresh run of the present branch.
-
-| Engine | Maximum-level median engine wall time (ms) | Maximum-level peak individual process memory (MiB) |
-|---|---:|---:|
-| regret_matching | 432.993 | 19.22 |
-| push_sum | 442.327 | 19.70 |
-| ramsey | 9.776 | 19.17 |
-| connectivity | 156.981 | 54.29 |
-| queue_mm1 | 0.013 | 19.11 |
-| causal | 46.138 | 23.89 |
-
-Three repetitions per maximum-level sequential workload; peak is the maximum of those three. Startup excluded from engine timing. Memory includes interpreter/input setup, not aggregate process-tree RAM. Queue levels vary conditioning, not size. No hard isolation, external library superiority, or empirical certification established.
-
-Public agent performance and independent library comparisons remain unmeasured.
-
-
 ## XIII.2 — historical regression baseline
 
 | Measure | Reported result |
