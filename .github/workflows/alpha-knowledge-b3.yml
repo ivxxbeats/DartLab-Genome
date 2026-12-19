@@ -1,0 +1,17 @@
+name: Alpha knowledge integrity B3
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  knowledge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 engines/genome-engine-alpha/test_knowledge_store.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-knowledge-b3
+          path: alpha-knowledge-b3.json
