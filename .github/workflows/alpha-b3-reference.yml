@@ -1,0 +1,23 @@
+name: Alpha B3 reference acceptance
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install networkx==3.4.2 scipy==1.15.3
+      - run: python engines/genome-engine-alpha/acquire_domains.py alpha-corpus.sqlite
+      - run: python engines/genome-engine-alpha/b3_reference.py alpha-corpus.sqlite
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-b3-reference
+          path: alpha-b3-reference.json
