@@ -1,0 +1,21 @@
+name: Expanded engine benchmarks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python engines/math-research-preview/benchmark_expanded.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expanded-engine-benchmark
+          path: expanded-benchmark.json
