@@ -1,0 +1,23 @@
+{
+  "status": "quarantined",
+  "records": [
+    {
+      "engine": "math-random-graph-identities",
+      "statement": "Independent-edge graph expectations via indicator linearity",
+      "status": "pending_review",
+      "provenance": "authored mathematical summary; external source review pending"
+    },
+    {
+      "engine": "pure-nash",
+      "statement": "Pure equilibrium iff neither player has a profitable unilateral deviation",
+      "status": "pending_review",
+      "provenance": "authored mathematical summary; external source review pending"
+    },
+    {
+      "engine": "game-shapley-core",
+      "statement": "Shapley allocation averages marginal contributions; core requires efficiency and all coalition inequalities",
+      "status": "pending_review",
+      "provenance": "authored mathematical summary; external source review pending"
+    }
+  ]
+}
