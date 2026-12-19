@@ -24,7 +24,7 @@ for i in range(150):
     d=F(1,10**(1+i%12));A=[[1,1],[1,str(1+d)]];rhs=[2,str(2+d)]
     for label,fn in (("baseline",e.solve),("candidate",b.solve)):
         r=fn(A,rhs)
-        check("near_singular",[A,rhs,label],r==[F(1),F(1)],r)
+        check("near_singular",[A,rhs,label],r.get("status")=="unique" and list(map(F,r.get("solution",[])))==[F(1),F(1)],r)
 for n in (2,3,8,16,32,64,128):
     for topology in ("ring","star","disconnected"):
         edges=[[i,(i+1)%n] for i in range(n)] if topology=="ring" else [[u,v] for i in range(1,n) for u,v in ((0,i),(i,0))] if topology=="star" else []
@@ -45,4 +45,8 @@ for i in range(100):
         q=dict(p,adjust=[]);r=fn(q,rows);check("open_backdoor",[q,rows,label],r["status"]=="ABSTAIN",r)
         r=fn(p,[v for v in rows if not(v["z"]==0 and v["t"]==1)]);check("positivity",[i,label],r["status"]=="ABSTAIN",r)
 with open("alpha-adversarial-b.json","w") as h:json.dump(dict(seed=27307,records=records,scope="synthetic exact certificates and negative controls; original bounty fixtures not obtained"),h,default=str)
-assert all(r["passed"] for r in records)
+failures=[r for r in records if not r["passed"]]
+from collections import Counter
+print("Validation totals:",len(records),"failed:",len(failures),"by category:",dict(Counter(r["kind"] for r in failures)))
+for r in failures[:5]: print(json.dumps(r,default=str))
+assert not failures
