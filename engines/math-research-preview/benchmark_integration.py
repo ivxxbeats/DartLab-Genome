@@ -14,7 +14,7 @@ def run():
             flags=dict.fromkeys(REQUIRED,True)
             if i%7==0:flags["stationarity"]=False
             expected="ABSTAIN" if not all(flags.values()) or a>=b else "quarantined"
-            result=execute_queue(dict(arrival_rate=a,service_rate=b),flags,db)
+            result=execute_queue(dict(arrival_rate=a,service_rate=b),flags,db,observation_id=f'172030:{i}')
             rows.append(dict(kind="queue",inputs=[a,b,flags],expected=expected,actual=result,passed=result["output"]["status"]==expected and not result["release_allowed"]))
         for n in (100,500,1000):
             parents={str(i):[str(i-1)] if i else [] for i in range(n)}
