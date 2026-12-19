@@ -1,0 +1,21 @@
+name: Alpha consolidation runtime evidence
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo python3 engines/genome-engine-alpha/test_registered_json_api.py
+      - run: python3 engines/genome-engine-alpha/benchmark_all_tiers.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-consolidation-runtime
+          path: |
+            alpha-api-cancellation.json
+            alpha-all-tier.json
