@@ -32,7 +32,7 @@ def run(name,args,delegated,wall=10,memory=512*1024**2,cpu_seconds=5,cancel=lamb
             if int(events.get("oom_kill",0)):return {"status":"MEMORY_LIMIT"}
             if p.returncode:return {"status":"FAILED","returncode":p.returncode}
             if out.tell()>8_000_000:return {"status":"OUTPUT_LIMIT"}
-            out.seek(0);return {"status":"OK","evidence":json.load(out)}
+            out.seek(0);return {"status":"OK","evidence":json.load(out),"resources":{"peak_memory_bytes":int((g/"memory.peak").read_text()),"cpu_usec":int(dict(line.split() for line in (g/"cpu.stat").read_text().splitlines())["usage_usec"])}}
     except (OSError,subprocess.SubprocessError) as e:return {"status":"BLOCKED","reason":str(e)}
     finally:
         if g.exists():
