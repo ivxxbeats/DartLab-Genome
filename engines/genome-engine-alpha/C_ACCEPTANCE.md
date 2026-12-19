@@ -1,0 +1,2 @@
+# 27.3C acceptance package
+Status: in progress. B3 gates remain mandatory. Cross-engine prototype is trusted local sequential only; cache scoped to one invocation, explicit allowlist and backward references. No claim of global containment, parallel execution, speedup, or full typed compatibility. CI pending. Expansion to 50 is gated by C acceptance. Private archive and licensing remain blocked. Original bounty release unchanged.
