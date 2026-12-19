@@ -1,8 +1,0 @@
-# Alpha 50 roadmap — owner-approved target
-Target 50 distinct implemented engines, superseding the 30-engine expansion target. Existing registry remains a truthful inventory of 30 candidates, not 50 implementations. Preserve original six-engine bounty tag v0.1.0-preview. Proposed allocation: 6 bounty capability analogues, 25 mathematics, 10 decentralized networks, 9 game theory. Allocation provisional pending owner review and dependency/license/maturity audit.
-27.3C: existing acceptance gates unchanged.
-28–29: expand to 50 distinct engines in staged batches, prioritize mature implementations.
-30: optimize every engine, shared runtime and cross-engine workflows. Require typed contracts, unit/domain compatibility, deterministic orchestration, provenance-aware bounded caching, shared resource accounting, cancellation, batching, dependency DAG validation, error propagation and isolation. Benchmark standalone vs composed execution, cold/warm, sequential/parallel, representative size tiers, peak aggregate memory, CPU, latency, throughput, accuracy and reproducibility. No optimization may weaken scientific validity or containment. Reject regressions and retain frozen baselines.
-30.1: engine-specific and cross-engine knowledge utility, leakage and contamination controls.
-31: at least 100000 benchmark executions; increase coverage as needed for 50 engines and composed workflows. Separate counts by engine, workflow, fixture, and independent reference.
-32: release only after explicit evidence or blocked/unsupported classification, licensing and release gates. No maturity promotion by inventory count. Existing B3 limitations remain in force.

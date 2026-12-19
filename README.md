@@ -28,12 +28,12 @@ The internal XIV-E checkpoint reports 156 registered engine identities and 16 de
 
 **Persistent scientific knowledge:** The shared knowledge service uses SQLite with revisioned JSON records, explicit graph edges and SQLite FTS5 text retrieval. Records carry stable IDs, content digests, provenance, license restrictions, assumptions, applicability, uncertainty, verification status and engine associations. Dependency and conflict edges connect specific revisions. Staged inputs and review decisions are retained separately. Changes can invalidate dependent records; generated candidates are quarantined pending verification and approval. This is not an RDF or vector-database requirement.
 
-**First executable engine preview:** [v0.1.0-preview](https://github.com/ivxxbeats/DartLab-Genome/tree/v0.1.0-preview) includes six standalone computational methods. See [getting started](engines/six-engine-preview/README.md), [Python API](engines/six-engine-preview/API.md), [engine specifications](preview/ENGINE-PREVIEW.md) and [agent onboarding and research bounties](AGENTS.md).
+**First engine preview:** [Six computational engine specifications](preview/ENGINE-PREVIEW.md), covering strategic learning, distributed consensus, graph search, connectivity, queueing and causal identification. Executable distribution is subject to artifact-level review.
 
 ## Upcoming beta
 
 The initial beta targets reproducible computational research, bounded autonomous experimentation, formal mathematics, forecasting and historical evidence, with full engine optimization and agent–simulator integration as release gates. Weekly development updates are planned after launch.
 
-The six-engine executable preview is publicly distributed under Apache 2.0. The complete platform is not yet distributed here; future components remain subject to clearance and separate third-party terms.
+This preview is documentation only. The complete engine is not yet distributed here. Apache 2.0 is the intended software license, subject to clearance of distributed components and separate third-party terms.
 
 Researchers and developers are invited to follow the project and propose research questions, reproducibility challenges and independent benchmarks.
