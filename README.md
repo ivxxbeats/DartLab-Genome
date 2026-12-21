@@ -4,6 +4,8 @@
 
 Genome is a local-first research platform under development, combining specialized computational engines, mathematical verification, simulation, empirical analysis and persistent scientific knowledge. Language models are optional enhancements rather than mandatory foundations.
 
+**Follow development:** [Product vision, upcoming scope and daily development journal](DEV_JOURNAL.md).
+
 ## Development snapshot
 
 The internal XIV-E checkpoint reports 156 registered engine identities and 16 dedicated research laboratories (including forecasting). These are internal development results, not an independent accreditation or a public software release.
